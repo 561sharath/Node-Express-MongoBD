@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
 const connectDB = async () => {
-  await mongoose.connect('mongodb+srv://sharath:sharathkumar@cluster0.vvl4427.mongodb.net/');
+  await mongoose.connect(process.env.MONGODB_URI);
 }
 
 export default connectDB;

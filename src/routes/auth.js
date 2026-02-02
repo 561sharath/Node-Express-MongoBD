@@ -1,8 +1,11 @@
+import dotenv from "dotenv";
 import express from "express";
 import validSignUpData from "../utils/validation.js";
 import bcrypt from "bcrypt";
 import UserModel from "../models/user.js";
 import jwt from "jsonwebtoken";
+
+dotenv.config();
 
 const authRouter = express.Router();
 
@@ -56,7 +59,7 @@ authRouter.post("/login", async (req, res) => {
         {
           id: user._id,
         },
-        "Sharath@123",
+        process.env.JWT_SCRET,
         { expiresIn: "1d" }
       );
 
