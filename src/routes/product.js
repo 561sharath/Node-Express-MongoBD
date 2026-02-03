@@ -1,32 +1,16 @@
 import express from "express";
-import productModel from "../models/product.js";
 import authMiddleware from "../middlewares/auth.js";
+import {createProductController, deleteProductByIdController, editProductController, getAllProductsController, getProductByIdController } from "../controllers/productController.js";
 
 const productRouter = express.Router();
 
-productRouter.post("/create", authMiddleware, async (req, res) => {
-  const { Name, price, description, stock } = req.body;
+productRouter.get("/", authMiddleware, getAllProductsController)
+productRouter.get("/:id", authMiddleware, getProductByIdController);
 
-  try {
-    if (!Name || !price || !description || !stock) {
-      throw new Error("Name, price, description, and stock are required.");
-    }
+productRouter.post("/create", authMiddleware, createProductController);
 
-    const product = await productModel.create({
-      Name,
-      price,
-      description,
-      stock,
-      createdBy: req.user._id,
-    });
+productRouter.put("/update/:id", authMiddleware, editProductController);
 
-    res.json({
-      message: "Product created successfully",
-      data: product,
-    });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
+productRouter.delete("/delete/:id", authMiddleware,deleteProductByIdController)
 
 export default productRouter;

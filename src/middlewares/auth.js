@@ -11,7 +11,7 @@ const authMiddleware = async (req, res, next) => {
             throw new Error("Unauthorized access, please login");
         }
 
-        const decodeObj = jwt.verify(token, process.env.JWT_SCRET);
+        const decodeObj = jwt.verify(token, process.env.JWT_SECRET);
 
         const user = await UserModel.findById(decodeObj.id);
 

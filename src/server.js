@@ -9,10 +9,13 @@ app.use(express.json());
 
 import authRouter from "./routes/auth.js";
 import productRouter from "./routes/product.js";
+import cartRouter from "./routes/cart.js";
 
 
 app.use("/auth", authRouter)
 app.use("/product", productRouter);
+app.use("/cart", cartRouter);
+
 
 connectDB().then(() => {
   console.log("Database connected successfully");
